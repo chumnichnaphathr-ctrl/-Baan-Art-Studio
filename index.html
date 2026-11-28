@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บ้านงานศิลป์ | Baan Art Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Prompt',sans-serif;
+  background:#f8f5ef;
+  color:#40372f;
+}
+
+/* HEADER */
+header{
+  background:#f8f5ef;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:1px solid #e6ded1;
+}
+
+.logo{
+  font-family:'Itim',cursive;
+  font-size:30px;
+  color:#806344;
+}
+
+nav{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  text-decoration:none;
+  color:#55483c;
+  font-size:14px;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#b08b57;
+}
+
+/* HERO BANNER */
+.hero{
+  min-height:530px;
+  background:linear-gradient(120deg,#27231f,#504438);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:65px 9%;
+  gap:35px;
+  overflow:hidden;
+}
+
+.hero-content{
+  color:#fff;
+}
+
+.hero-tag{
+  display:inline-block;
+  color:#dfc49a;
+  border:1px solid #ad9166;
+  padding:7px 18px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-family:'Itim',cursive;
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.35;
+  color:#e7d2ae;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:15px;
+  line-height:2.1;
+  color:#e2d8cb;
+  margin-bottom:30px;
+}
+
+.btn{
+  display:inline-block;
+  background:#b69769;
+  color:#fff;
+  padding:13px 30px;
+  border-radius:5px;
+  text-decoration:none;
+  border:1px solid #b69769;
+  transition:.3s;
+  font-size:14px;
+}
+
+.btn:hover{
+  background:transparent;
+  color:#e7d2ae;
+}
+
+/* ART BANNER IMAGE */
+.hero-image{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.artwork{
+  width:100%;
+  max-width:540px;
+  border:8px solid #78634c;
+  box-shadow:0 20px 50px #00000055;
+  background:#e8d9c3;
+  overflow:hidden;
+}
+
+.artwork svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* SECTION */
+section{
+  padding:75px 8%;
+}
+
+.heading{
+  text-align:center;
+  color:#806344;
+  font-size:29px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+
+.subheading{
+  text-align:center;
+  color:#958879;
+  font-size:14px;
+  margin-bottom:40px;
+  line-height:1.8;
+}
+
+/* SERVICES */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:24px;
+}
+
+.card{
+  background:#fff;
+  padding:35px 22px;
+  text-align:center;
+  border:1px solid #e9e0d4;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 12px 30px #8b76501c;
+  border-color:#b69769;
+}
+
+.emoji{
+  font-size:43px;
+  margin-bottom:18px;
+}
+
+.card h3{
+  color:#806344;
+  font-size:17px;
+  margin-bottom:12px;
+  font-weight:500;
+}
+
+.card p{
+  color:#81776c;
+  font-size:13px;
+  line-height:2;
+}
+
+/* ABOUT */
+.about{
+  background:#eae3d8;
+  text-align:center;
+  padding:75px 10%;
+}
+
+.about .heading{
+  color:#69543b;
+}
+
+.about p{
+  color:#665d53;
+  line-height:2.2;
+  font-size:15px;
+  max-width:700px;
+  margin:auto;
+}
+
+/* CONTACT */
+.contact{
+  background:#f8f5ef;
+}
+
+.order{
+  max-width:700px;
+  margin:auto;
+  background:#fff;
+  padding:40px;
+  border:1px solid #e8dfd2;
+  text-align:center;
+}
+
+.line-contact{
+  background:#f5f1e9;
+  padding:35px 20px;
+  border:1px solid #e5d9c7;
+}
+
+.line-contact h3{
+  color:#806344;
+  font-size:21px;
+  margin-bottom:15px;
+}
+
+.line-contact p{
+  color:#756a5e;
+  font-size:14px;
+  line-height:2.1;
+}
+
+.line-button{
+  display:inline-block;
+  background:#06c755;
+  color:white;
+  padding:14px 30px;
+  border-radius:5px;
+  text-decoration:none;
+  margin-top:22px;
+  transition:.3s;
+}
+
+.line-button:hover{
+  background:#049e44;
+  transform:translateY(-3px);
+}
+
+/* FOOTER */
+footer{
+  background:#29241f;
+  color:#d8c8ad;
+  text-align:center;
+  padding:35px 20px;
+  line-height:2.2;
+}
+
+footer h3{
+  font-family:'Itim',cursive;
+  font-size:26px;
+  color:#d8bc8e;
+  margin-bottom:8px;
+}
+
+footer p{
+  font-size:13px;
+}
+
+/* FLOATING LINE */
+.line-floating{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:9999;
+  background:#06c755;
+  color:white;
+  padding:13px 22px;
+  border-radius:30px;
+  text-decoration:none;
+  box-shadow:0 5px 18px #00000025;
+  font-size:14px;
+}
+
+@media(max-width:768px){
+
+  header{
+    justify-content:center;
+  }
+
+  nav{
+    justify-content:center;
+    gap:16px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:55px 7%;
+  }
+
+  .hero-image{
+    margin-top:15px;
+  }
+
+  .artwork{
+    max-width:450px;
+  }
+
+  section{
+    padding:55px 6%;
+  }
+
+  .order{
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">บ้านงานศิลป์.</div>
+
+  <nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#services">บริการ</a>
+    <a href="#about">เกี่ยวกับเรา</a>
+    <a href="#contact">ติดต่อเรา</a>
+  </nav>
+</header>
+
+<!-- HERO BANNER -->
+<div class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="hero-tag">BAAN ART STUDIO</span>
+
+    <h1>
+      ศิลปะสร้างสรรค์<br>
+      ความสวยงามในทุกผลงาน
+    </h1>
+
+    <p>
+      พื้นที่แห่งความคิดสร้างสรรค์<br>
+      รับทำเว็บไซต์ วาดภาพ ระบายสี<br>
+      และตกแต่งใบงาน ด้วยความใส่ใจในทุกรายละเอียด
+    </p>
+
+    <a href="#services" class="btn">
+      ค้นพบบริการของเรา →
+    </a>
+
+  </div>
+
+  <!-- ภาพศิลปะประกอบแบนเนอร์ -->
+  <div class="hero-image">
+
+    <div class="artwork">
+
+      <svg viewBox="0 0 600 430" xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d9c6a8"/>
+            <stop offset="100%" stop-color="#a78d6e"/>
+          </linearGradient>
+
+          <linearGradient id="canvas" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5ead9"/>
+            <stop offset="100%" stop-color="#d8c2a3"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="600" height="430" fill="url(#bg)"/>
+
+        <!-- Background decoration -->
+        <circle cx="500" cy="75" r="75" fill="#e9d7b8" opacity=".35"/>
+        <circle cx="70" cy="350" r="100" fill="#77604a" opacity=".18"/>
+
+        <!-- Art canvas -->
+        <rect x="100" y="45" width="400" height="300"
+              fill="#77614a" opacity=".4"/>
+
+        <rect x="112" y="57" width="376" height="276"
+              fill="url(#canvas)"/>
+
+        <!-- Abstract artwork -->
+        <path d="M112 270 Q190 180 270 260 T488 210 L488 333 L112 333Z"
+              fill="#8d8066"/>
+
+        <path d="M112 250 Q210 130 300 220 T488 170 L488 270 Q330 320 112 290Z"
+              fill="#b88d67"/>
+
+        <circle cx="365" cy="130" r="45" fill="#c6a36f"/>
+
+        <path d="M155 290 Q190 190 250 170 Q270 230 240 290Z"
+              fill="#6c7560"/>
+
+        <path d="M250 290 Q280 170 330 190 Q350 250 310 290Z"
+              fill="#9a7354"/>
+
+        <path d="M390 290 Q400 210 450 200 Q470 260 450 290Z"
+              fill="#72795f"/>
+
+        <path d="M170 110 Q220 85 270 115"
+              stroke="#b08b57" stroke-width="7"
+              fill="none" stroke-linecap="round"/>
+
+        <!-- Small decorative shapes -->
+        <circle cx="180" cy="155" r="8" fill="#aa7955"/>
+        <circle cx="420" cy="155" r="6" fill="#a18b69"/>
+        <path d="M350 90 l12 -18 l12 18"
+              stroke="#aa7955" stroke-width="4" fill="none"/>
+
+        <!-- Paint palette -->
+        <path d="M65 365 Q40 325 75 305 Q120 280 150 320
+                 Q175 350 145 380 Q110 405 65 365Z"
+              fill="#735d48"/>
+
+        <circle cx="90" cy="335" r="11" fill="#b88d67"/>
+        <circle cx="120" cy="320" r="10" fill="#e8d4b7"/>
+        <circle cx="145" cy="345" r="9" fill="#8b795c"/>
+        <circle cx="115" cy="370" r="10" fill="#b6a27f"/>
+
+        <!-- Paint brushes -->
+        <g transform="rotate(-28 480 370)">
+          <rect x="465" y="280" width="10" height="120" rx="4"
+                fill="#5c4330"/>
+          <rect x="465" y="275" width="10" height="28"
+                fill="#c7a16c"/>
+          <path d="M465 275 Q470 245 475 275Z" fill="#49382b"/>
+        </g>
+
+        <g transform="rotate(18 520 360)">
+          <rect x="510" y="290" width="9" height="105" rx="4"
+                fill="#a17b4f"/>
+          <rect x="510" y="275" width="9" height="25"
+                fill="#d8c29f"/>
+          <path d="M510 275 Q514 245 519 275Z" fill="#66503d"/>
+        </g>
+
+        <!-- Signature -->
+        <text x="300" y="395"
+              font-family="serif"
+              font-size="18"
+              letter-spacing="5"
+              fill="#f7ead4"
+              text-anchor="middle">
+          ART & CREATIVITY
+        </text>
+
+      </svg>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+
+  <h2 class="heading">บริการของเรา</h2>
+
+  <p class="subheading">
+    สร้างสรรค์ผลงานด้วยความตั้งใจ เพื่อให้ทุกชิ้นงานมีเอกลักษณ์
+  </p>
+
+  <div class="services">
+
+    <div class="card">
+      <div class="emoji">💻</div>
+      <h3>รับทำเว็บไซต์</h3>
+      <p>ออกแบบและตกแต่งเว็บไซต์ตามความต้องการ สวยงาม ทันสมัย</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🖍️</div>
+      <h3>รับงานระบายสี</h3>
+      <p>ระบายสีภาพประกอบและงานศิลปะ ใส่ใจทุกเฉดสี</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>รับวาดรูป</h3>
+      <p>วาดภาพการ์ตูนและภาพประกอบตามสไตล์ที่ลูกค้าต้องการ</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌿</div>
+      <h3>ทำกรอบตกแต่งใบงาน</h3>
+      <p>ตกแต่งใบงาน หน้าปก และเอกสารให้น่าสนใจและสวยงาม</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+  <h2 class="heading">เกี่ยวกับบ้านงานศิลป์</h2>
+
+  <p>
+    บ้านงานศิลป์ คือร้านรับงานออนไลน์ที่รวบรวมความคิดสร้างสรรค์
+    และความรักในงานศิลปะไว้ด้วยกัน<br>
+    เรามุ่งมั่นสร้างสรรค์ผลงานที่มีคุณภาพ
+    ใส่ใจทุกรายละเอียด เพื่อให้ลูกค้าได้รับผลงานที่ตรงใจ<br>
+    เพราะเราเชื่อว่าทุกผลงานมีความสวยงามในแบบของตัวเอง
+  </p>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+  <h2 class="heading">ติดต่อสั่งงานกับเรา</h2>
+
+  <p class="subheading">
+    สนใจบริการของเรา สามารถพูดคุยกับทางร้านได้โดยตรง
+  </p>
+
+  <div class="order">
+
+    <div class="line-contact">
+
+      <div class="emoji">💚</div>
+
+      <h3>BAAN ART STUDIO</h3>
+
+      <p>
+        สนใจใช้บริการหรือสอบถามรายละเอียดเพิ่มเติม<br>
+        สามารถติดต่อผ่าน LINE ได้เลยค่ะ
+      </p>
+
+      <p style="margin-top:15px">
+        แจ้งประเภทงาน รายละเอียด และส่งรูปตัวอย่าง<br>
+        ทางร้านจะประเมินราคาให้ก่อนเริ่มงานค่ะ
+      </p>
+
+      <a
+        class="line-button"
+        href="https://line.me/ti/p/~ammy202545"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        💚 แชทสั่งงานผ่าน LINE
+
+      </a>
+
+      <p style="margin-top:15px">
+        LINE ID: ammy202545
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <h3>บ้านงานศิลป์ | Baan Art Studio</h3>
+
+  <p>ความคิดสร้างสรรค์ที่ถ่ายทอดผ่านผลงานศิลปะ</p>
+
+  <p>LINE ID: ammy202545</p>
+
+  <p>© 2026 Baan Art Studio. All Rights Reserved.</p>
+
+</footer>
+
+<!-- FLOATING LINE -->
+<a
+  class="line-floating"
+  href="https://line.me/ti/p/~ammy202545"
+  target="_blank"
+  rel="noopener noreferrer">
+
+  💚 แชทกับร้าน
+
+</a>
+
+</body>
+</html>
